@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17243a">
+  <title>¡A la Oca! · IPO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-glow glow-one"></div><div class="page-glow glow-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Inicio">
+      <span class="brand-mark">O!</span>
+      <span><strong>¡A LA OCA!</strong><small>EL RETO DE IPO</small></span>
+    </a>
+    <div class="top-pill"><span class="live-dot"></span> JUEGO DE PREVENCIÓN</div>
+  </header>
+
+  <main class="shell">
+    <section id="setup-screen" class="setup-screen">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> APRENDE JUGANDO</div>
+        <h1>Demuestra cuánto sabes sobre<br><em>seguridad</em> laboral!</h1>
+        <p>Un recorrido, cinco categorías y 75 preguntas para poner a prueba tus conocimientos de prevención de riesgos laborales.</p>
+        <div class="hero-tags"><span>40 casillas</span><span>75 preguntas</span><span>2–4 jugadores</span></div>
+      </div>
+      <div class="setup-card">
+        <div class="card-heading">
+          <div><span class="step-label">ANTES DE EMPEZAR</span><h2>Prepara la partida</h2></div>
+          <span class="players-count" id="players-count">2 / 4</span>
+        </div>
+        <div id="player-fields" class="player-fields"></div>
+        <button id="add-player" class="add-player" type="button">＋ Añadir jugador</button>
+        <button id="start-game" class="primary-btn" type="button">¡Empezar partida <span>→</span></button>
+        <p class="fine-print">De 2 a 4 jugadores · Cada uno tendrá su propia ficha</p>
+      </div>
+      <div class="category-preview">
+        <span class="preview-title">LAS 5 CATEGORÍAS</span>
+        <div id="category-chips" class="category-chips"></div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="game-screen hidden">
+      <div class="game-heading">
+        <div><div class="eyebrow"><span></span> PARTIDA EN CURSO</div><h1>¡Que empiece el juego!</h1></div>
+        <button id="new-game" class="ghost-btn" type="button">↻ Nueva partida</button>
+      </div>
+      <div class="game-layout">
+        <section class="board-panel">
+          <div class="board-topline">
+            <div><span class="mini-label">TABLERO</span><strong>Camino hacia la meta</strong></div>
+            <div class="board-legend"><span class="legend-dot" style="background:#3688e8"></span><span class="legend-dot" style="background:#e34d55"></span><span class="legend-dot" style="background:#35a66a"></span><span class="legend-dot" style="background:#e2b43b"></span><span class="legend-dot" style="background:#9560c9"></span></div>
+          </div>
+          <div id="board" class="board" aria-label="Tablero de 40 casillas"></div>
+          <div class="board-footer"><span>INICIO</span><span class="path-line"></span><span>META</span></div>
+        </section>
+        <aside class="side-panel">
+          <div class="turn-card">
+            <span class="mini-label">ES EL TURNO DE</span>
+            <div class="current-player" id="current-player"></div>
+            <div class="dice-area">
+              <button id="roll-dice" class="dice-button" type="button" aria-label="Tirar el dado"><span id="dice-face">⚄</span></button>
+              <div><strong id="dice-title">¡Tira el dado!</strong><small id="dice-help">Pulsa el dado para avanzar</small></div>
+            </div>
+            <div class="turn-message" id="turn-message">¡Mucha suerte!</div>
+          </div>
+          <div class="score-card">
+            <div class="section-title"><strong>Jugadores</strong><span>CLASIFICACIÓN</span></div>
+            <div id="score-list" class="score-list"></div>
+          </div>
+          <div class="rules-card">
+            <strong>¿Cómo se juega?</strong>
+            <p>Tira el dado, mueve tu ficha y responde la pregunta de la casilla. Cada acierto suma un punto. ¡Gana quien llegue exactamente a la meta!</p>
+          </div>
+        </aside>
+      </div>
+      <div class="category-key" id="category-key"></div>
+    </section>
+  </main>
+
+  <div id="question-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="question-title">
+    <div class="modal-backdrop"></div>
+    <div class="question-card">
+      <div class="modal-top"><span id="question-category" class="question-category"></span><span id="question-number" class="question-number"></span></div>
+      <div class="question-progress"><span id="question-progress-bar"></span></div>
+      <span class="mini-label">PREGUNTA DE LA CASILLA</span>
+      <h2 id="question-title">Pregunta</h2>
+      <div id="answer-options" class="answer-options"></div>
+      <div id="answer-feedback" class="answer-feedback hidden"></div>
+      <button id="continue-turn" class="primary-btn hidden" type="button">Continuar <span>→</span></button>
+    </div>
+  </div>
+
+  <div id="finish-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="finish-title">
+    <div class="modal-backdrop"></div>
+    <div class="finish-card">
+      <div class="trophy">🏆</div>
+      <span class="eyebrow">¡PARTIDA TERMINADA!</span>
+      <h2 id="finish-title">¡Tenemos ganador!</h2>
+      <p id="winner-line"></p>
+      <div id="final-ranking" class="final-ranking"></div>
+      <button id="play-again" class="primary-btn" type="button">Jugar otra vez <span>↻</span></button>
+    </div>
+  </div>
+  <script src="js/questions.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
